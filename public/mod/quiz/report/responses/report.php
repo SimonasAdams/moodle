@@ -143,6 +143,14 @@ class quiz_responses_report extends attempts_report {
             $this->add_grade_columns($quiz, $options->usercanseegrades, $columns, $headers);
 
             foreach ($questions as $id => $question) {
+                if ($options->showqname) {
+                    $columns[] = 'qname' . $id;
+                    $headers[] = get_string('questionnamex', 'quiz_responses', $question->displaynumber);
+                }
+                if ($options->showqversion) {
+                    $columns[] = 'qversion' . $id;
+                    $headers[] = get_string('questionversionx', 'quiz_responses', $question->displaynumber);
+                }
                 if ($options->showqtext) {
                     $columns[] = 'question' . $id;
                     $headers[] = get_string('questionx', 'question', $question->displaynumber);
@@ -150,6 +158,11 @@ class quiz_responses_report extends attempts_report {
                 if ($options->showresponses) {
                     $columns[] = 'response' . $id;
                     $headers[] = get_string('responsex', 'quiz_responses', $question->displaynumber);
+                    if ($table->is_downloading()) {
+                        // On screen, the response column shows correctness with an icon instead.
+                        $columns[] = 'correctness' . $id;
+                        $headers[] = get_string('correctnessx', 'quiz_responses', $question->displaynumber);
+                    }
                 }
                 if ($options->showright) {
                     $columns[] = 'right' . $id;
@@ -167,6 +180,9 @@ class quiz_responses_report extends attempts_report {
             $this->configure_user_columns($table);
 
             $table->no_sorting('feedbacktext');
+            foreach (array_keys($questions) as $id) {
+                $table->no_sorting('correctness' . $id);
+            }
             $table->column_class('sumgrades', 'bold');
 
             $table->set_attribute('id', 'responses');
