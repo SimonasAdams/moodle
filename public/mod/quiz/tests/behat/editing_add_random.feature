@@ -93,6 +93,30 @@ Feature: Adding random questions to a quiz based on category and tags
     And I should not see "question 2 name"
     And I should not see "question 4 name"
 
+  Scenario: The question list shows the latest ready version of each question
+    Given the following "questions" exist:
+      | questioncategory     | qtype | name               | status |
+      | Questions Category 2 | essay | Draft question v1  | ready  |
+      | Questions Category 2 | essay | Hidden question v1 | ready  |
+      | Questions Category 2 | essay | Ready question v1  | ready  |
+    And the following "core_question > updated questions" exist:
+      | questioncategory     | question           | name               | status |
+      | Questions Category 2 | Draft question v1  | Draft question v2  | draft  |
+      | Questions Category 2 | Hidden question v1 | Hidden question v2 | hidden |
+      | Questions Category 2 | Ready question v1  | Ready question v2  | ready  |
+    And I am on the "Quiz 1" "mod_quiz > Edit" page logged in as "teacher1"
+    When I open the "last" add to quiz menu
+    And I follow "a random question"
+    And I apply question bank filter "Category" with value "Questions Category 2"
+    And I wait until the page is ready
+    Then the field "filter-value-category" matches value "&nbsp;&nbsp;&nbsp;Questions Category 2 (3)"
+    And I should see "Draft question v1"
+    And I should not see "Draft question v2"
+    And I should see "Hidden question v1"
+    And I should not see "Hidden question v2"
+    And I should see "Ready question v2"
+    And I should not see "Ready question v1"
+
   Scenario: A random question can be added to the quiz
     Given I am on the "Quiz 1" "mod_quiz > Edit" page logged in as "teacher1"
     And I open the "last" add to quiz menu

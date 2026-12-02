@@ -247,9 +247,8 @@ class custom_view extends \core_question\local\bank\view {
         }
 
         // Build the where clause.
-        // An additional condition is required in the subquery to account for scenarios
-        // where the latest version is hidden. This ensures we retrieve the previous
-        // "Ready" version instead of the hidden latest version.
+        // Only list the latest "Ready" version of each question, because that is the version
+        // random_question_loader will use in an attempt. Later versions that are Draft or Hidden are ignored.
         $onlyready = '((qv.status = :status))';
         $this->sqlparams['status'] = question_version_status::QUESTION_STATUS_READY;
         $conditions = [];
@@ -269,11 +268,11 @@ class custom_view extends \core_question\local\bank\view {
         $nonecondition = ($jointype === datafilter::JOINTYPE_NONE) ? ' NOT ' : '';
         $separator = ($jointype === datafilter::JOINTYPE_ALL) ? ' AND ' : ' OR ';
         // Build the SQL.
-        $this->sqlparams['substatus'] = question_version_status::QUESTION_STATUS_HIDDEN;
+        $this->sqlparams['readystatus'] = question_version_status::QUESTION_STATUS_READY;
         $sql = '      FROM {question} q ' . implode(' ', $joins) .
                ' LEFT JOIN {question_versions} qv2 ON (   qv2.questionbankentryid = qv.questionbankentryid
                                                       AND qv2.version > qv.version
-                                                      AND qv2.status <> :substatus
+                                                      AND qv2.status = :readystatus
                                                       )';
         $sql .= ' WHERE ' . implode(' AND ', $majorconditions);
         if (!empty($conditions)) {
