@@ -108,17 +108,18 @@ class custom_category_condition_helper extends \qbank_managecategories\helper {
         $statuscondition = "AND qv.status = :status";
         $params = [
             'status' => question_version_status::QUESTION_STATUS_READY,
-            'substatus' => question_version_status::QUESTION_STATUS_HIDDEN,
+            'readystatus' => question_version_status::QUESTION_STATUS_READY,
         ];
 
         $additionaljoins = "";
         $additionalwhere = "";
 
         if ($showallversions === 0) {
+            // Count only the latest "Ready" version of each question, matching random_question_loader.
             $additionaljoin = "                      LEFT JOIN {question_versions} qv2
                                                                ON (   qv2.questionbankentryid = qv.questionbankentryid
                                                                   AND qv2.version > qv.version
-                                                                  AND qv2.status <> :substatus
+                                                                  AND qv2.status = :readystatus
                                                                   )";
             $additionalwhere = "                            AND qv2.questionbankentryid IS NULL";
         }
