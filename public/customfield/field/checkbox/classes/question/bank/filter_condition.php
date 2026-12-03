@@ -14,16 +14,14 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace customfield_textarea\question;
+namespace customfield_checkbox\question\bank;
 
 use core_question\local\bank\customfield_condition;
 
 /**
- * Question bank filter condition for a text area custom field, searching for keywords in the field's value.
+ * Question bank filter condition for a checkbox custom field, selecting questions where the box is checked or not.
  *
- * The search is on the stored value, which may contain HTML, in the same way as the question text filter.
- *
- * @package   customfield_textarea
+ * @package   customfield_checkbox
  * @copyright 2026 onwards Catalyst IT EU {@link https://catalyst-eu.net}
  * @author    Simon Adams <simon.adams@catalyst-eu.net>
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -31,11 +29,40 @@ use core_question\local\bank\customfield_condition;
 class filter_condition extends customfield_condition {
     #[\Override]
     public function get_filter_class() {
-        return 'core/datafilter/filtertypes/keyword';
+        return 'core/datafilter/filtertypes/binary';
+    }
+
+    /**
+     * Set a single valid jointype, so we don't display the jointype selector.
+     *
+     * @return array
+     */
+    #[\Override]
+    public function get_join_list(): array {
+        return [
+            self::JOINTYPE_DEFAULT,
+        ];
     }
 
     #[\Override]
+    public function allow_multiple() {
+        return false;
+    }
+
+    /**
+     * Build an SQL WHERE condition selecting questions where the box is checked (value 1) or not checked (value 0).
+     *
+     * @param array $filter ['values' => [0 or 1]]
+     * @return array [string $where, array $params]
+     */
+    #[\Override]
     public function build_query(array $filter): array {
-        return $this->build_keyword_query($filter);
+        if (!isset($filter['values'][0])) {
+            return ['', []];
+        }
+        [$valuesql, $params] = $this->get_value_sql(0);
+        $param = self::get_unique_param_name();
+        $params[$param] = empty($filter['values'][0]) ? 0 : 1;
+        return ["{$valuesql} = :{$param}", $params];
     }
 }

@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace customfield_number\question;
+namespace customfield_number\question\bank;
 
 use core\exception\moodle_exception;
 use core_question\local\bank\customfield_condition;

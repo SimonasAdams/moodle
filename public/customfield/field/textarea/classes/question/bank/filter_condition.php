@@ -14,14 +14,16 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace customfield_text\question;
+namespace customfield_textarea\question\bank;
 
 use core_question\local\bank\customfield_condition;
 
 /**
- * Question bank filter condition for a text custom field, searching for keywords in the field's value.
+ * Question bank filter condition for a text area custom field, searching for keywords in the field's value.
  *
- * @package   customfield_text
+ * The search is on the stored value, which may contain HTML, in the same way as the question text filter.
+ *
+ * @package   customfield_textarea
  * @copyright 2026 onwards Catalyst IT EU {@link https://catalyst-eu.net}
  * @author    Simon Adams <simon.adams@catalyst-eu.net>
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later

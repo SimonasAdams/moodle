@@ -19,6 +19,7 @@ namespace customfield_text\question;
 use core\output\datafilter;
 use core_question\local\bank\customfield_condition;
 use core_question\test\customfield_condition_test_trait;
+use customfield_text\question\bank\filter_condition;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 
@@ -56,7 +57,7 @@ final class filter_condition_test extends \advanced_testcase {
         return [
             'any' => [datafilter::JOINTYPE_ANY, ['easy', 'medium'], ['q1', 'q2']],
             'all' => [datafilter::JOINTYPE_ALL, ['very', 'hard'], ['q3']],
-            'none' => [datafilter::JOINTYPE_NONE, ['easy'], ['q2', 'q3', 'q4']],
+            'none' => [datafilter::JOINTYPE_NONE, ['easy'], ['q2', 'q3', 'q4', 'q5']],
         ];
     }
 
@@ -71,9 +72,10 @@ final class filter_condition_test extends \advanced_testcase {
     public function test_build_query(int $jointype, array $keywords, array $expected): void {
         $this->resetAfterTest();
         $field = $this->create_question_customfield('text');
-        $questionids = $this->create_test_questions(['q1', 'q2', 'q3', 'q4']);
+        $questionids = $this->create_test_questions(['q1', 'q2', 'q3', 'q4', 'q5']);
         $this->set_question_customfield_value($field, $questionids['q1'], 'Easy');
         $this->set_question_customfield_value($field, $questionids['q2'], 'Medium');
+        $this->set_question_customfield_value($field, $questionids['q5'], 'Hard');
         $this->set_question_customfield_value($field, $questionids['q3'], 'Very hard');
 
         $query = customfield_condition::create($field)->build_query(['jointype' => $jointype, 'values' => $keywords]);

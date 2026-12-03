@@ -19,6 +19,7 @@ namespace customfield_textarea\question;
 use core\output\datafilter;
 use core_question\local\bank\customfield_condition;
 use core_question\test\customfield_condition_test_trait;
+use customfield_textarea\question\bank\filter_condition;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 
@@ -71,9 +72,10 @@ final class filter_condition_test extends \advanced_testcase {
     public function test_build_query(int $jointype, array $keywords, array $expected): void {
         $this->resetAfterTest();
         $field = $this->create_question_customfield('textarea');
-        $questionids = $this->create_test_questions(['q1', 'q2', 'q3']);
+        $questionids = $this->create_test_questions(['q1', 'q2', 'q3', 'q4']);
         $this->set_question_customfield_value($field, $questionids['q1'], '<p>About <strong>photosynthesis</strong>.</p>');
         $this->set_question_customfield_value($field, $questionids['q2'], '<p>Mitosis is a type of cell division.</p>');
+        $this->set_question_customfield_value($field, $questionids['q4'], '<p>Fertilisation is a type of cell fusion.</p>');
 
         $query = customfield_condition::create($field)->build_query(['jointype' => $jointype, 'values' => $keywords]);
 

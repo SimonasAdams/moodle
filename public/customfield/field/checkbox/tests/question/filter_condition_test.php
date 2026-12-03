@@ -18,6 +18,7 @@ namespace customfield_checkbox\question;
 
 use core_question\local\bank\customfield_condition;
 use core_question\test\customfield_condition_test_trait;
+use customfield_checkbox\question\bank\filter_condition;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 

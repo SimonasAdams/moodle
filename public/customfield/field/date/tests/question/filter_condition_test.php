@@ -19,6 +19,7 @@ namespace customfield_date\question;
 use core\exception\moodle_exception;
 use core_question\local\bank\customfield_condition;
 use core_question\test\customfield_condition_test_trait;
+use customfield_date\question\bank\filter_condition;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 

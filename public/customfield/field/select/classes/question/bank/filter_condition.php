@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace customfield_select\question;
+namespace customfield_select\question\bank;
 
 use core\output\datafilter;
 use core_question\local\bank\customfield_condition;
