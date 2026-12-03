@@ -65,10 +65,11 @@ final class customfield_condition_test extends \advanced_testcase {
     public function test_condition_identifies_field(): void {
         $this->resetAfterTest();
         $field = $this->create_question_customfield('text', [], 'colour');
+        $qcategoryname = $field->get_category()->to_record()->name;
         $condition = $this->create_keyword_condition($field);
 
         $this->assertSame('customfield_colour', $condition->get_key());
-        $this->assertSame('Colour', $condition->get_title());
+        $this->assertSame("{$qcategoryname} - Colour", $condition->get_title());
         $filter = ['name' => 'customfield_colour', 'jointype' => datafilter::JOINTYPE_ANY, 'values' => ['red']];
         $this->assertSame($filter, $condition->find_filter(['customfield_colour' => $filter, 'qtype' => []]));
         $this->assertNull($condition->find_filter(['customfield' => $filter]));
@@ -158,15 +159,16 @@ final class customfield_condition_test extends \advanced_testcase {
         global $DB;
         $this->resetAfterTest();
         $field = $this->create_question_customfield('text');
-        $questionids = $this->create_test_questions(['q1']);
+        $questionids = $this->create_test_questions(['q1', 'q2']);
         $this->set_question_customfield_value($field, $questionids['q1'], 'Red');
-        // A row for the same field and instance id from another area, such as a shared field used elsewhere.
-        $record = $DB->get_record('customfield_data', ['fieldid' => $field->get('id'), 'instanceid' => $questionids['q1']]);
-        unset($record->id);
-        $record->component = 'core_course';
-        $record->area = 'course';
-        $record->charvalue = 'Blue';
-        $DB->insert_record('customfield_data', $record);
+        $this->set_question_customfield_value($field, $questionids['q2'], 'Blue');
+        // Add rows for the same field and instance id from another area, such as a shared field used elsewhere.
+        foreach ($DB->get_records('customfield_data') as $id => $record) {
+            unset($record->id);
+            $record->component = 'core_course';
+            $record->area = 'course';
+            $DB->insert_record('customfield_data', $record);
+        }
 
         $condition = $this->create_keyword_condition($field);
         $query = $condition->build_query(['jointype' => datafilter::JOINTYPE_ANY, 'values' => ['red']]);

@@ -17,4 +17,6 @@ notes:
         has been deprecated, because conditions are now identified by
         instance. Use `filter_condition_manager::get_conditions()`, which
         returns an instance of each condition keyed by `get_key()`.
+        `get_condition_classes()` does not include custom field conditions,
+        because they cannot be created without their field data.
       type: deprecated

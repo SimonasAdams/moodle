@@ -152,6 +152,15 @@ abstract class condition {
     #[\core\attribute\deprecated('condition::get_key()', since: '6.0', mdl: 'MDL-84404')]
     public static function get_condition_key() {
         \core\deprecation::emit_deprecation_if_present([self::class, __FUNCTION__]);
+        // A custom field condition can't be created without its field, so return a key which matches no filter.
+        if (is_a(static::class, customfield_condition::class, true)) {
+            debugging(
+                static::class . '::get_condition_key() cannot tell which custom field it is for. ' .
+                    'Call get_key() on the condition instead.',
+                DEBUG_DEVELOPER,
+            );
+            return 'customfield';
+        }
         return (new static())->get_key();
     }
 
@@ -266,6 +275,20 @@ abstract class condition {
     #[\core\attribute\deprecated('condition::find_filter()', since: '6.0', mdl: 'MDL-84404')]
     public static function get_filter_from_list(array $filters): ?array {
         \core\deprecation::emit_deprecation_if_present([self::class, __FUNCTION__]);
+        // A custom field condition can't be created without its field, so there is no filter to find.
+        if (is_a(static::class, customfield_condition::class, true)) {
+            debugging(
+                static::class . '::get_filter_from_list() cannot tell which custom field it is for. ' .
+                    'Call find_filter() on the condition instead.',
+                DEBUG_DEVELOPER,
+            );
+            return null;
+        }
+        if (self::is_overridden('get_filter_from_list')) {
+            // Reached through parent::get_filter_from_list() in a subclass's override, so look the filter up here.
+            // find_filter() would call the override again.
+            return $filters[(new static())->get_key()] ?? null;
+        }
         return (new static())->find_filter($filters);
     }
 
@@ -301,6 +324,15 @@ abstract class condition {
     #[\core\attribute\deprecated('condition::build_query()', since: '6.0', mdl: 'MDL-84404')]
     public static function build_query_from_filter(array $filter): array {
         \core\deprecation::emit_deprecation_if_present([self::class, __FUNCTION__]);
+        // A custom field condition can't be created without its field, so there is no query to build.
+        if (is_a(static::class, customfield_condition::class, true)) {
+            debugging(
+                static::class . '::build_query_from_filter() cannot tell which custom field it is for. ' .
+                    'Call build_query() on the condition instead.',
+                DEBUG_DEVELOPER,
+            );
+            return ['', []];
+        }
         return (new static())->build_query($filter);
     }
 

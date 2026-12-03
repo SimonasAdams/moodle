@@ -63,8 +63,8 @@ class filter_condition_manager {
     /**
      * List of condition classes
      *
-     * A class which provides several conditions, such as a custom field condition, is listed under the key of each one.
-     * The deprecated static methods of the classes cannot be used for such conditions.
+     * Custom field conditions are left out, because they cannot be created without their field data, which code using these
+     * classes may need to do.
      *
      * @deprecated since Moodle 6.0 MDL-84404
      * @see self::get_conditions()
@@ -73,7 +73,11 @@ class filter_condition_manager {
     #[\core\attribute\deprecated('filter_condition_manager::get_conditions()', since: '6.0', mdl: 'MDL-84404')]
     public static function get_condition_classes(): array {
         \core\deprecation::emit_deprecation_if_present([self::class, __FUNCTION__]);
-        return array_map(fn(condition $condition) => $condition->get_condition_class(), self::get_conditions());
+        $conditions = array_filter(
+            self::get_conditions(),
+            fn(condition $condition) => !$condition instanceof customfield_condition
+        );
+        return array_map(fn(condition $condition) => $condition->get_condition_class(), $conditions);
     }
 
     /**

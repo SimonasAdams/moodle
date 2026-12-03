@@ -19,6 +19,7 @@ namespace core_question\local\bank;
 use core\output\datafilter;
 use core_customfield\data_controller;
 use core_customfield\field_controller;
+use stdClass;
 
 /**
  * Base class for question bank filter conditions on a question custom field.
@@ -53,6 +54,9 @@ abstract class customfield_condition extends condition {
     /** @var int The item id of the field's data. */
     protected int $itemid;
 
+    /** @var stdClass Question category object for the field. */
+    protected stdClass $category;
+
     /**
      * Create a condition for the given field.
      *
@@ -72,6 +76,7 @@ abstract class customfield_condition extends condition {
         $this->component = $datacontroller->get('component');
         $this->area = $datacontroller->get('area');
         $this->itemid = $datacontroller->get('itemid');
+        $this->category = $datacontroller->get_field()->get_category()->to_record();
         parent::__construct($qbank);
     }
 
@@ -83,7 +88,7 @@ abstract class customfield_condition extends condition {
      * @return self|null The condition, or null if the field type does not support filtering.
      */
     public static function create(field_controller $field, ?view $qbank = null): ?self {
-        $classname = '\\customfield_' . $field->get('type') . '\\question\\filter_condition';
+        $classname = '\\customfield_' . $field->get('type') . '\\question\\bank\\filter_condition';
         if (!class_exists($classname) || !is_subclass_of($classname, self::class)) {
             return null;
         }
@@ -102,7 +107,7 @@ abstract class customfield_condition extends condition {
 
     #[\Override]
     public function get_title() {
-        return $this->field->get_formatted_name(false);
+        return format_string($this->category->name) . ' - ' . $this->field->get_formatted_name(false);
     }
 
     /**
