@@ -1,0 +1,10 @@
+issueNumber: MDL-85650
+notes:
+  core_question:
+    - message: >-
+        A new method,
+        `\core_question\local\bank\edit_menu_column::get_action_menu()`, has
+        been added. It returns the action menu that the question bank shows for
+        a question, so that the same menu can be displayed outside the question
+        bank table, such as on the question preview page.
+      type: improved

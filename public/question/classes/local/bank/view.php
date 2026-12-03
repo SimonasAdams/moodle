@@ -1359,6 +1359,17 @@ class view {
     }
 
     /**
+     * Get the CSS selector for the element that contains the question actions in this view.
+     *
+     * Question actions that need JavaScript, such as managing tags, attach their event listeners to this element.
+     *
+     * @return string the CSS selector.
+     */
+    public function get_question_actions_container_selector(): string {
+        return '#questionscontainer';
+    }
+
+    /**
      * Display the questions table for the fragment/ajax.
      *
      * @return string HTML for the question table

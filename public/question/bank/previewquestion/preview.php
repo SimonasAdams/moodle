@@ -35,6 +35,9 @@ use \core\notification;
 use qbank_previewquestion\form\preview_options_form;
 use qbank_previewquestion\question_preview_options;
 use qbank_previewquestion\helper;
+use qbank_previewquestion\question_preview_view;
+use core_question\local\bank\question_bank_helper;
+use core_question\local\bank\question_edit_contexts;
 use core_question\local\bank\version_options;
 
 /**
@@ -277,6 +280,20 @@ if ($versioninfo->version !== $versioninfo->latestversion) {
         $newversionurl->param('restart', 1);
         $previewdata['newerversionurl'] = $newversionurl;
         $previewdata['newerversion'] = get_string('newerversion', 'qbank_previewquestion', $newerversionparams);
+    }
+}
+
+// Show the question bank's action menu. The actions need the question's bank module, which only exists after migration.
+if (question_bank_helper::has_bank_migration_task_completed_successfully()) {
+    $bankcontext = context::instance_by_id($question->contextid);
+    [, $bankcm] = get_module_from_cmid($bankcontext->instanceid);
+    // The actions return to where the preview was opened from, or to the question's bank.
+    $actionsurl = $returnurl ?: new moodle_url('/question/edit.php', ['cmid' => $bankcm->id]);
+    $questionbank = new question_preview_view(new question_edit_contexts($bankcontext), $actionsurl,
+            get_course($bankcm->course), $bankcm, [], ['questionid' => $question->id]);
+    $actionmenu = $questionbank->get_question_action_menu();
+    if ($actionmenu) {
+        $previewdata['actionmenu'] = $OUTPUT->render($actionmenu);
     }
 }
 

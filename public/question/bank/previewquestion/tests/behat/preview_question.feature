@@ -162,3 +162,44 @@ Feature: A teacher can preview questions in the question bank
     And I press "Close preview"
     Then I should not see "(latest)"
     And I should see "Test quiz"
+
+  Scenario: Question preview shows the question bank actions apart from preview
+    Then the "Edit question" item should exist in the "Edit" action menu
+    And the "Duplicate" item should exist in the "Edit" action menu
+    And the "Manage tags" item should exist in the "Edit" action menu
+    And the "History" item should exist in the "Edit" action menu
+    And the "Export as Moodle XML" item should exist in the "Edit" action menu
+    And the "Delete" item should exist in the "Edit" action menu
+    And the "Preview" item should not exist in the "Edit" action menu
+
+  Scenario: Editing a question from the preview returns to where the preview was opened from
+    When I choose the "Edit question" item in the "Edit" action menu
+    And I set the field "Question name" to "Edited question"
+    And I click on "submitbutton" "button"
+    Then "Question bank" "heading" should exist
+    And I should see "Edited question"
+    And I should not see "Test question to be previewed"
+
+  Scenario: Editing a question from a preview that was not opened from the question bank returns to the question bank
+    Given I am on the "Test question to be previewed" "core_question > preview" page
+    When I choose the "Edit question" item in the "Edit" action menu
+    And I set the field "Question name" to "Edited question"
+    And I click on "submitbutton" "button"
+    Then "Question bank" "heading" should exist
+    And I should see "Edited question"
+
+  @javascript
+  Scenario: A question can be deleted from the preview
+    When I choose the "Delete" item in the "Edit" action menu
+    And I click on "Delete" "button" in the "Delete question?" "dialogue"
+    Then "Question bank" "heading" should exist
+    And I should not see "Test question to be previewed"
+
+  @javascript
+  Scenario: Tags can be managed from the preview
+    When I choose the "Manage tags" item in the "Edit" action menu
+    And I should see "Test question to be previewed" in the "Question tags" "dialogue"
+    And I set the field "Tags" to "my-tag"
+    And I click on "Save changes" "button" in the "Question tags" "dialogue"
+    And I am on the "Test quiz" "mod_quiz > question bank" page
+    Then I should see "my-tag" in the "Test question to be previewed" "table_row"
