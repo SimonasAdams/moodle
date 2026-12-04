@@ -158,8 +158,8 @@ final class plugin_feature_test extends \advanced_testcase {
 
         $conditions = filter_condition_manager::get_conditions();
 
-        $this->assertInstanceOf(\customfield_text\question\filter_condition::class, $conditions['customfield_colour']);
-        $this->assertInstanceOf(\customfield_number\question\filter_condition::class, $conditions['customfield_marks']);
+        $this->assertInstanceOf(\customfield_text\question\bank\filter_condition::class, $conditions['customfield_colour']);
+        $this->assertInstanceOf(\customfield_number\question\bank\filter_condition::class, $conditions['customfield_marks']);
         $filterconditions = [
             'cat' => '5,1',
             'filter' => [
