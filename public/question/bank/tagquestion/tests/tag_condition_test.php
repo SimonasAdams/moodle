@@ -33,8 +33,6 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 #[CoversClass(\qbank_tagquestion\tag_condition::class)]
-#[CoversMethod(\qbank_tagquestion\tag_condition::class, 'build_query')]
-#[CoversMethod(\qbank_tagquestion\tag_condition::class, 'get_key')]
 final class tag_condition_test extends \advanced_testcase {
     use mock_restore_test_trait;
 
