@@ -35,6 +35,8 @@ use \core\notification;
 use qbank_previewquestion\form\preview_options_form;
 use qbank_previewquestion\question_preview_options;
 use qbank_previewquestion\helper;
+use qbank_previewquestion\question_preview_view;
+use core_question\local\bank\question_edit_contexts;
 use core_question\local\bank\version_options;
 
 /**
@@ -277,6 +279,25 @@ if ($versioninfo->version !== $versioninfo->latestversion) {
         $newversionurl->param('restart', 1);
         $previewdata['newerversionurl'] = $newversionurl;
         $previewdata['newerversion'] = get_string('newerversion', 'qbank_previewquestion', $newerversionparams);
+    }
+}
+
+// Show question edit actions menu in a preview opened from the bank management page,
+// or any preview opened with a return url for submission actions.
+$bankcontext = context::instance_by_id($question->contextid);
+if ($returnurl && $bankcontext->contextlevel == CONTEXT_MODULE) {
+    [, $bankcm] = get_module_from_cmid($bankcontext->instanceid);
+    $questionbank = new question_preview_view(
+        new question_edit_contexts($bankcontext),
+        $returnurl,
+        get_course($bankcm->course),
+        $bankcm,
+        [],
+        ['questionid' => $question->id],
+    );
+    $actionmenu = $questionbank->get_question_action_menu();
+    if ($actionmenu) {
+        $previewdata['actionmenu'] = $OUTPUT->render($actionmenu);
     }
 }
 

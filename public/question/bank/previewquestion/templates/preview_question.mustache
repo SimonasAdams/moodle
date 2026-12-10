@@ -25,6 +25,8 @@
     * questionicon - The icon of the question type
     * questiontitle - The name of the question
     * versiontitle - The string for displaying the version
+    * actionmenu - The question bank's action menu for the question, if the preview was opened from the question bank
+      and the user can perform any of its actions
     * questionidumber - The idnumber of the question
     * restartdisabled - The attributes to enable or disable the button, same for finishdisabled and filldisabled
     * techinfo - Technical information like fraction, state, behaviour etc
@@ -44,6 +46,7 @@
         "versiontitle": {
             "versioninfo": "Version 3 (latest)"
         },
+        "actionmenu": "<div class='action-menu'>Edit</div>",
         "questionidumber": "qidnumber1",
         "restartdisabled": "disabled='disabled'",
         "finishdisabled": "disabled='disabled'",
@@ -64,6 +67,11 @@
                 {{>core_question/question_version_info}}
             {{/versiontitle}}
         </h3>
+        {{#actionmenu}}
+            <div class="ms-2 mt-2 align-self-center" data-region="question-actions">
+                {{{actionmenu}}}
+            </div>
+        {{/actionmenu}}
     </div>
     {{#newerversion}}
     <div class="alert alert-primary">
