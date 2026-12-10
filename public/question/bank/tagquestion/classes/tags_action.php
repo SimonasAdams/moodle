@@ -38,12 +38,14 @@ class tags_action extends question_action_base {
      */
     protected $tagsenabled = true;
 
+    #[\Override]
     public function init(): void {
         parent::init();
         $this->check_tags_status();
         if ($this->tagsenabled) {
             global $PAGE;
-            $PAGE->requires->js_call_amd('qbank_tagquestion/edit_tags', 'init', ['#questionscontainer']);
+            $container = $this->qbank->get_question_actions_container_selector();
+            $PAGE->requires->js_call_amd('qbank_tagquestion/edit_tags', 'init', [$container]);
         }
         $this->managetags = get_string('managetags', 'tag');
     }
