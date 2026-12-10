@@ -47,11 +47,25 @@ class edit_menu_column extends column_base {
         return 'editmenu';
     }
 
+    #[\Override]
     protected function display_content($question, $rowclasses): void {
         global $OUTPUT;
+        echo $OUTPUT->render($this->get_action_menu($question));
+    }
+
+    /**
+     * Get the menu of the actions that are available for a question.
+     *
+     * This is the menu displayed in this column, and it can also be displayed outside the question bank table,
+     * for example on the question preview page.
+     *
+     * @param \stdClass $question the row from the $question table, augmented with extra information.
+     * @return \core\output\action_menu the menu, which is empty if the user cannot perform any of the actions.
+     */
+    public function get_action_menu(\stdClass $question): \core\output\action_menu {
         $actions = $this->qbank->get_question_actions();
 
-        $menu = new \action_menu();
+        $menu = new \core\output\action_menu();
         $menu->set_menu_trigger(get_string('edit'));
         $menu->set_boundary('window');
         foreach ($actions as $action) {
@@ -67,7 +81,7 @@ class edit_menu_column extends column_base {
             $menu->add($action);
         }
 
-        echo $OUTPUT->render($menu);
+        return $menu;
     }
 
     public function get_required_fields(): array {

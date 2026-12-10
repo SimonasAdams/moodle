@@ -1,0 +1,12 @@
+issueNumber: MDL-85650
+notes:
+  core_question:
+    - message: >-
+        A new method,
+        `\core_question\local\bank\view::get_question_actions_container_selector()`,
+        has been added. It returns the CSS selector for the element that
+        contains the question actions in the view. Question actions that need
+        JavaScript should attach their event listeners to this element, rather
+        than to `#questionscontainer`, so that they also work in views that are
+        not shown as the question bank table, such as the question preview page.
+      type: improved
