@@ -258,3 +258,25 @@ Feature: Basic use of the Manual grading report
     And the following should exist in the "generaltable" table:
       | Username | Q. 1  | Q. 2  | Q. 3 |
       | student1 | 12.50 | 50.00 | -    |
+
+  Scenario: Attempts at different versions of a question are shown with their version
+    Given the following "questions" exist:
+      | questioncategory | qtype | name     | questiontext    |
+      | Test questions   | essay | Essay Q1 | Question 1 text |
+    And quiz "Quiz 2" contains the following questions:
+      | question | page |
+      | Essay Q1 | 1    |
+    And user "student1" has attempted "Quiz 2" with responses:
+      | slot | response              |
+      | 1    | Answer to version one |
+    And the following "core_question > updated questions" exist:
+      | questioncategory | question | name     | questiontext            |
+      | Test questions   | Essay Q1 | Essay Q1 | Question 1 text, edited |
+    And user "student2" has attempted "Quiz 2" with responses:
+      | slot | response              |
+      | 1    | Answer to version two |
+    When I am on the "Quiz 2" "mod_quiz > Manual grading report" page logged in as "teacher1"
+    Then the following should exist in the "questionstograde" table:
+      | Question name | Question version | To grade | Already graded | Total |
+      | Essay Q1      | v1 (of 2)        | 1        | 0              | 1     |
+      | Essay Q1      | v2 (latest)      | 1        | 0              | 1     |

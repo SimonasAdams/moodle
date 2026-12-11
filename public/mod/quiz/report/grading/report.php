@@ -14,6 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
+use core_question\output\question_version_info;
 use mod_quiz\local\reports\report_base;
 use mod_quiz\quiz_attempt;
 
@@ -363,6 +364,7 @@ class quiz_grading_report extends report_base {
         $header[] = get_string('qno', 'quiz_grading');
         $header[] = get_string('qtypeveryshort', 'question');
         $header[] = get_string('questionname', 'quiz_grading');
+        $header[] = get_string('questionversion', 'quiz_grading');
         $header[] = get_string('tograde', 'quiz_grading');
         $header[] = get_string('alreadygraded', 'quiz_grading');
         if ($includeauto) {
@@ -385,6 +387,9 @@ class quiz_grading_report extends report_base {
             $row[] = $PAGE->get_renderer('question', 'bank')->qtype_icon($this->questions[$counts->slot]->qtype);
 
             $row[] = format_string($counts->name);
+
+            $question = question_bank::load_question($counts->questionid);
+            $row[] = $PAGE->get_renderer('question', 'bank')->render(new question_version_info($question, true));
 
             $row[] = $this->format_count_for_table($counts, 'needsgrading', 'gradeverb', 'moodle');
 
