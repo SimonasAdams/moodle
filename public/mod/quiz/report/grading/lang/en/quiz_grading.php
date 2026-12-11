@@ -69,6 +69,7 @@ $string['questionname'] = 'Question name';
 $string['questionsperpage'] = 'Questions per page';
 $string['questionsthatneedgrading'] = 'Questions that need grading';
 $string['questiontitle'] = 'Question {$a->number} : "{$a->name}" ({$a->openspan}{$a->gradedattempts}{$a->closespan} / {$a->totalattempts} attempts {$a->openspan}graded{$a->closespan}).';
+$string['questionversion'] = 'Question version';
 $string['random'] = 'Random';
 $string['saveandnext'] = 'Save and show next';
 $string['showstudentnames'] = 'Show student names';
