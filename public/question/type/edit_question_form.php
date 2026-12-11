@@ -96,6 +96,8 @@ abstract class question_edit_form extends question_wizard_form {
     protected $customfieldhandler;
     /** @var bool custom field plugin enabled or disabled*/
     protected $customfieldpluginenabled = true;
+    /** @var array Category selector element names, and the bank context they list, keyed by their bank selector name. */
+    protected array $bankselectors = [];
 
     public function __construct($submiturl, $question, $category, $contexts, $formeditable = true) {
         global $DB;
@@ -171,6 +173,7 @@ abstract class question_edit_form extends question_wizard_form {
             }
 
             // Adding question.
+            $this->add_bank_selector('categorybank', 'category', $this->contexts->lowest());
             $mform->addElement('questioncategory', 'category', get_string('category', 'question'),
                     array('contexts' => $contexts));
         } else if (!($this->question->formoptions->canmove ||
@@ -205,12 +208,14 @@ abstract class question_edit_form extends question_wizard_form {
                     get_string('categorycurrent', 'question'), null, false);
 
             if (($beingcopied)) {
+                $this->add_bank_selector('categorymovetobank', 'categorymoveto', $this->categorycontext);
                 $mform->addElement('questioncategory', 'categorymoveto',
                     get_string('categorymoveto', 'question'),
                     array('contexts' => array($this->categorycontext)));
                 if ($this->question->formoptions->canedit ||
                     $this->question->formoptions->cansaveasnew) {
                     // Not move only form.
+                    $mform->disabledIf('categorymovetobank', 'usecurrentcat', 'checked');
                     $mform->disabledIf('categorymoveto', 'usecurrentcat', 'checked');
                 }
             }
@@ -320,6 +325,96 @@ abstract class question_edit_form extends question_wizard_form {
             $this->customfieldhandler->instance_form_definition_after_data($mform,
                 empty($this->question->id) ? 0 : $this->question->id);
         }
+        foreach ($this->bankselectors as $bankelementname => $selector) {
+            $this->load_bank_categories($bankelementname, $selector['category'], $selector['contextid']);
+        }
+    }
+
+    /**
+     * Add a question bank selector to control which bank's categories a category selector lists.
+     *
+     * The bank selector searches shared question banks the user can add questions to. When a bank is chosen,
+     * JavaScript reloads the category selector with that bank's categories, and {@see self::load_bank_categories()}
+     * does the same on the server when the form is submitted.
+     *
+     * @param string $bankelementname Name of the bank selector element to add.
+     * @param string $categoryelementname Name of the category selector element it controls.
+     * @param context $currentcontext Context of the bank the category selector lists by default.
+     */
+    protected function add_bank_selector(string $bankelementname, string $categoryelementname, context $currentcontext): void {
+        global $PAGE;
+
+        $mform = $this->_form;
+        $cm = get_fast_modinfo($currentcontext->get_course_context()->instanceid)->get_cm($currentcontext->instanceid);
+        $requiredcapabilities = empty($this->question->formoptions->mustbeusable) ? ['add'] : ['add', 'use'];
+        $mform->addElement(
+            'autocomplete',
+            $bankelementname,
+            get_string('questionbank', 'question'),
+            [$cm->id => $cm->get_formatted_name()],
+            [
+                'ajax' => 'core_question/question_banks_datasource',
+                'data-contextid' => $currentcontext->id,
+                'data-requiredcapabilities' => json_encode($requiredcapabilities),
+                'valuehtmlcallback' => function ($cmid) {
+                    $context = context_module::instance((int) $cmid, IGNORE_MISSING);
+                    return $context ? $context->get_context_name(false) : false;
+                },
+            ],
+        );
+        $mform->setType($bankelementname, PARAM_INT);
+        $mform->setDefault($bankelementname, $cm->id);
+        $this->bankselectors[$bankelementname] = ['category' => $categoryelementname, 'contextid' => $currentcontext->id];
+
+        $PAGE->requires->js_call_amd(
+            'core_question/edit_question_bank_category',
+            'init',
+            ['id_' . $bankelementname, 'id_' . $categoryelementname, $currentcontext->id],
+        );
+    }
+
+    /**
+     * Replace a category selector's options with the categories of the submitted question bank.
+     *
+     * The options must match the chosen bank, otherwise the submitted category would be rejected. If the user
+     * cannot add questions to the submitted bank, the options are left alone, so the category is rejected instead.
+     *
+     * @param string $bankelementname Name of the bank selector element.
+     * @param string $categoryelementname Name of the category selector element.
+     * @param int $currentcontextid Context id of the bank the category selector lists by default.
+     */
+    protected function load_bank_categories(string $bankelementname, string $categoryelementname, int $currentcontextid): void {
+        $mform = $this->_form;
+        $bankcmid = $mform->getSubmitValue($bankelementname);
+        if (is_array($bankcmid)) {
+            $bankcmid = reset($bankcmid);
+        }
+        if (empty($bankcmid) || context::instance_by_id($currentcontextid)->instanceid == $bankcmid) {
+            return;
+        }
+
+        $bankcontext = context_module::instance((int) $bankcmid, IGNORE_MISSING);
+        if (!$bankcontext) {
+            return;
+        }
+        $editcontexts = new \core_question\local\bank\question_edit_contexts($bankcontext);
+        if (empty($this->question->formoptions->mustbeusable)) {
+            $allowedcontexts = $editcontexts->having_cap('moodle/question:add');
+        } else {
+            $allowedcontexts = $editcontexts->having_add_and_use();
+        }
+        if (empty($allowedcontexts)) {
+            return;
+        }
+
+        $categoryelement = $mform->getElement($categoryelementname);
+        $categoryelement->_optGroups = [];
+        $categoryelement->loadArrayOptGroups(
+            (new \core_question\output\question_category_selector())->question_category_options(
+                $allowedcontexts,
+                escapecontextnames: false,
+            ),
+        );
     }
 
     /**

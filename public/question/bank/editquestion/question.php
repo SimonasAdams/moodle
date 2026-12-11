@@ -262,11 +262,10 @@ if ($mform->is_cancelled()) {
     // whence it came (Where we are moving to is validated by the form).
     list($newcatid, $newcontextid) = explode(',', $fromform->category);
     if (!empty($question->id) && $newcatid != $question->categoryobject->id) {
-        $contextid = $newcontextid;
         question_require_capability_on($question, 'move');
-    } else {
-        $contextid = $category->contextid;
     }
+    // The chosen category may be in a different question bank, so use its context.
+    $contextid = $newcontextid;
 
     // Ensure we redirect back to the category the question is being saved into.
     $returnurl->param('category', $fromform->category);
@@ -317,6 +316,10 @@ if ($mform->is_cancelled()) {
             close_window(3);
         } else {
             $returnurl->param('lastchanged', $question->id);
+            // If the question was saved into another bank, return to that bank.
+            if ($contextid != $thiscontext->id && $returnurl->compare(new moodle_url('/question/edit.php'), URL_MATCH_BASE)) {
+                $returnurl->param('cmid', context::instance_by_id($contextid)->instanceid);
+            }
             if ($appendqnumstring) {
                 $returnurl->param($appendqnumstring, $question->id);
                 $returnurl->param('sesskey', sesskey());
