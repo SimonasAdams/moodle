@@ -25,18 +25,28 @@
         {{#element.managestandardtagsurl}}
             <a href="{{element.managestandardtagsurl}}">{{#str}}managestandardtags, core_tag{{/str}}</a>
         {{/element.managestandardtagsurl}}
+        {{^element.frozen}}
+            {{#element.contextchips}}{{> core_form/element-tags-chips}}{{/element.contextchips}}
+        {{/element.frozen}}
     {{/element}}
 {{/ core_form/element-template-inline }}
 {{^element.frozen}}
 {{#js}}
 require(['core/form-autocomplete'], function(module) {
-    module.enhance({{#quote}}#{{element.id}}{{/quote}},
+    var enhanced = module.enhance({{#quote}}#{{element.id}}{{/quote}},
                    {{element.tags}},
                    {{#quote}}{{element.ajax}}{{/quote}},
                    {{#quote}}{{element.placeholder}}{{/quote}},
                    {{element.casesensitive}},
                    {{element.showsuggestions}},
                    {{#quote}}{{element.noselectionstring}}{{/quote}});
+    {{#element.contextchips}}
+    enhanced.then(function() {
+        require(['core_form/tag_chips'], function(chips) {
+            chips.init({{#quote}}{{id}}{{/quote}});
+        });
+    });
+    {{/element.contextchips}}
 });
 {{/js}}
 {{/element.frozen}}

@@ -1290,6 +1290,10 @@ define([
                 // Add the event handlers.
                 addNavigation(options, state, originalSelect);
 
+                // Re-render the selection when other code changes the selected options and dispatches a change event.
+                // Changes made by this module are already rendered, so updateSelectionList() returns early for those.
+                originalSelect[0].addEventListener('change', () => updateSelectionList(options, state, originalSelect));
+
                 var suggestionsElement = $(document.getElementById(state.suggestionsId));
                 // Hide the suggestions by default.
                 suggestionsElement.hide();

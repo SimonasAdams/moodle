@@ -51,18 +51,11 @@ class tags_form extends \moodleform {
         $mform->addElement('static', 'context', '');
 
         if (\core_tag_tag::is_enabled('core_question', 'question')) {
-            $tags = \core_tag_tag::get_tags_by_area_in_contexts('core_question', 'question', $customdata['contexts']);
-            $tagstrings = [];
-            foreach ($tags as $tag) {
-                $tagstrings[$tag->name] = $tag->name;
-            }
-
-            $options = [
-                'tags' => true,
-                'multiple' => true,
-                'noselectionstring' => get_string('anytags', 'quiz'),
-            ];
-            $mform->addElement('autocomplete', 'tags',  get_string('tags'), $tagstrings, $options);
+            $mform->addElement('tags', 'tags', get_string('tags'), [
+                'itemtype' => 'question',
+                'component' => 'core_question',
+                'suggestionscontext' => $customdata['questioncontext'],
+            ]);
         }
     }
 

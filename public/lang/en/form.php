@@ -24,6 +24,7 @@
  */
 
 $string['addfields'] = 'Add {$a} field(s) to form';
+$string['addfrequentlyusedtag'] = 'Add tag "{$a->name}" (uses: {$a->uses})';
 $string['close'] = 'Close';
 $string['custom'] = 'Custom';
 $string['day'] = 'Day';
@@ -51,6 +52,7 @@ $string['filetypesnotallowed'] = 'These file types are not allowed here: {$a}';
 $string['filetypesothers'] = 'Other files';
 $string['filetypesunknown'] = 'Unknown file types: {$a}';
 $string['formactions'] = 'Form actions';
+$string['frequentlyusedtags'] = 'Frequently used:';
 $string['general'] = 'General';
 $string['hideadvanced'] = 'Hide advanced';
 $string['hour'] = 'Hour';

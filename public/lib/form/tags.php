@@ -72,12 +72,22 @@ class MoodleQuickForm_tags extends MoodleQuickForm_autocomplete {
      */
     protected $tagsoptions = array();
 
+    /** @var int Maximum number of tags from the suggestions context added to the autocomplete suggestions. */
+    const CONTEXT_SUGGESTIONS_LIMIT = 100;
+
+    /** @var int Maximum number of most-used tags from the suggestions context shown as chips. */
+    const CONTEXT_CHIPS_LIMIT = 10;
+
+    /** @var array Most-used tags from the suggestions context shown as chips, as [name => uses]. */
+    protected $contextchips = [];
+
     /**
      * Constructor
      *
      * @param string $elementName Element name
      * @param mixed $elementLabel Label(s) for an element
-     * @param array $options Options to control the element's display
+     * @param array $options Options to control the element's display. Supports 'itemtype', 'component', 'showstandard',
+     *     'tagcollid' and 'suggestionscontext': a context whose most-used tags in this area are suggested as well.
      * @param mixed $attributes Either a typical HTML attribute string or an associative array.
      */
     public function __construct($elementName = null, $elementLabel = null, $options = array(), $attributes = null) {
@@ -108,11 +118,17 @@ class MoodleQuickForm_tags extends MoodleQuickForm_autocomplete {
             if ($this->showstandard) {
                 $validoptions = $this->load_standard_tags();
             }
+            if (!empty($options['suggestionscontext']) && $showstandard != core_tag_tag::STANDARD_ONLY) {
+                $contexttags = $this->load_context_tags($options['suggestionscontext']);
+                $names = array_keys($contexttags);
+                $validoptions += array_combine($names, $names);
+                $this->contextchips = array_slice($contexttags, 0, self::CONTEXT_CHIPS_LIMIT, true);
+            }
             // Option 'tags' allows us to type new tags.
             $attributes['tags'] = ($showstandard != core_tag_tag::STANDARD_ONLY);
             $attributes['multiple'] = 'multiple';
             $attributes['placeholder'] = get_string('entertags', 'tag');
-            $attributes['showsuggestions'] = $this->showstandard;
+            $attributes['showsuggestions'] = $this->showstandard || !empty($validoptions);
         }
 
 
@@ -226,6 +242,40 @@ class MoodleQuickForm_tags extends MoodleQuickForm_autocomplete {
     }
 
     /**
+     * Loads the tags used most in this area in the given context.
+     *
+     * @param context $context The context to look for tag instances in.
+     * @return array Tag names mapped to their number of uses, most-used first.
+     */
+    protected function load_context_tags(context $context): array {
+        global $CFG, $DB;
+        if (!$this->is_tagging_enabled()) {
+            return [];
+        }
+        $namefield = empty($CFG->keeptagnamecase) ? 'name' : 'rawname';
+        $sql = "SELECT t.id, t.{$namefield} AS name, COUNT(ti.id) AS uses
+                  FROM {tag_instance} ti
+                  JOIN {tag} t ON t.id = ti.tagid
+                 WHERE ti.component = :component
+                       AND ti.itemtype = :itemtype
+                       AND ti.contextid = :contextid
+                       AND t.tagcollid = :tagcollid
+              GROUP BY t.id, t.{$namefield}
+              ORDER BY COUNT(ti.id) DESC, t.{$namefield} ASC";
+        $params = [
+            'component' => $this->tagsoptions['component'],
+            'itemtype' => $this->tagsoptions['itemtype'],
+            'contextid' => $context->id,
+            'tagcollid' => $this->get_tag_collection(),
+        ];
+        $tags = [];
+        foreach ($DB->get_records_sql($sql, $params, 0, self::CONTEXT_SUGGESTIONS_LIMIT) as $record) {
+            $tags[$record->name] = (int) $record->uses;
+        }
+        return $tags;
+    }
+
+    /**
      * Returns a 'safe' element's value
      *
      * @param  array  $submitValues array of submitted values to search
@@ -257,6 +307,19 @@ class MoodleQuickForm_tags extends MoodleQuickForm_autocomplete {
         if (has_capability('moodle/tag:manage', context_system::instance()) && $this->showstandard) {
             $url = new moodle_url('/tag/manage.php', array('tc' => $this->get_tag_collection()));
             $context['managestandardtagsurl'] = $url->out(false);
+        }
+        if (!$this->isFrozen() && $this->contextchips) {
+            $selected = (array) $this->getValue();
+            $items = [];
+            foreach ($this->contextchips as $name => $uses) {
+                $items[] = ['name' => $name, 'uses' => $uses, 'selected' => in_array($name, $selected)];
+            }
+            $context['contextchips'] = [
+                'id' => $context['id'] . '_chips',
+                'selectid' => $context['id'],
+                'items' => $items,
+                'allselected' => count(array_filter(array_column($items, 'selected'))) === count($items),
+            ];
         }
 
         return $context;
