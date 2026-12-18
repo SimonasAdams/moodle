@@ -1,0 +1,73 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template core_question/bank_category_picker
+
+    A picker for choosing a question bank and one of its categories, used with the
+    core_question/bank_category_picker AMD module.
+
+    Example context (json):
+    {
+        "contextid": 1000,
+        "banks": [
+            {
+                "value": 2,
+                "label": "This quiz question bank",
+                "selected": true
+            }
+        ],
+        "pinnedbanks": "[{\"value\":2,\"label\":\"This quiz question bank\"}]",
+        "categories": {
+            "categories": [
+                {
+                    "value": "0",
+                    "disabled": true,
+                    "label": "Quiz 1"
+                },
+                {
+                    "value": "123,1000",
+                    "selected": true,
+                    "label": "Default for Quiz 1"
+                }
+            ]
+        }
+    }
+}}
+<div class="bank-category-picker" data-region="bank-category-picker">
+    <div class="search-banks">
+        <h5>{{#str}}questionbank, question{{/str}}</h5>
+        <label for="bankcategorypicker-bank-{{uniqid}}" class="visually-hidden">{{#str}}questionbank, question{{/str}}</label>
+        <select
+            class="form-select d-none"
+            id="bankcategorypicker-bank-{{uniqid}}"
+            data-region="bank-select"
+            data-contextid="{{contextid}}"
+            data-requiredcapabilities='["add"]'
+            data-pinnedbanks="{{pinnedbanks}}"
+        >
+            {{#banks}}
+                <option value="{{value}}"{{#selected}} selected{{/selected}}>{{label}}</option>
+            {{/banks}}
+        </select>
+    </div>
+    <div class="search-categories mt-3">
+        <h5>{{#str}}questioncategories, question{{/str}}</h5>
+        {{#categories}}
+            {{> core_question/question_category_selector }}
+        {{/categories}}
+    </div>
+</div>

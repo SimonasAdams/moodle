@@ -1,0 +1,29 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_quiz/add_new_question_footer
+
+    The footer buttons of the modal for adding a new question to a quiz, used by mod_quiz/add_new_question_modal.
+    Add submits the question type chooser form in the modal body.
+
+    Example context (json):
+    {}
+}}
+<button type="button" class="btn btn-secondary me-auto d-none" data-action="back">{{#str}}back{{/str}}</button>
+<button type="button" class="btn btn-secondary" data-action="hide">{{#str}}cancel{{/str}}</button>
+<button type="button" class="btn btn-primary" data-action="next" disabled>{{#str}}next{{/str}}</button>
+<button type="submit" class="btn btn-primary submitbutton d-none" name="submitbutton" form="chooserform" data-action="add" disabled>{{#str}}add{{/str}}</button>

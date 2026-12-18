@@ -1,0 +1,64 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_quiz/add_new_question
+
+    The body of the modal for adding a new question to a quiz, used by mod_quiz/add_new_question_modal.
+    Step 1 chooses the bank and category. Step 2 chooses the question type.
+
+    Example context (json):
+    {
+        "picker": {
+            "contextid": 1000,
+            "banks": [{"value": 2, "label": "This quiz question bank", "selected": true}],
+            "pinnedbanks": "[{\"value\":2,\"label\":\"This quiz question bank\"}]",
+            "categories": {
+                "categories": [{"value": "123,1000", "selected": true, "label": "Default for Quiz 1"}]
+            }
+        },
+        "chooser": {
+            "actionurl": "http://example.org/question/bank/editquestion/question.php",
+            "method": "get",
+            "paramname": "qtype",
+            "params": [{"id": "id_courseid", "name": "courseid", "value": "2"}],
+            "sesskey": "abcde12345",
+            "instructions": "Select a question type to see its description.",
+            "sections": [{
+                "label": "Questions",
+                "items": [{"id": "qtype_truefalse", "value": "truefalse", "label": "True/False", "description": "A simple form of question."}]
+            }]
+        }
+    }
+}}
+<div class="mod_quiz-add-new-question">
+    <div data-region="step-bank">
+        {{#picker}}
+            {{> core_question/bank_category_picker }}
+        {{/picker}}
+    </div>
+    <div data-region="step-qtype" class="d-none">
+        <p data-region="target-summary" class="mb-3"></p>
+        {{#chooser}}
+            <div class="jschooser">
+                {{< core/chooser }}
+                    {{! The Add button is in the modal footer, and the modal has its own Cancel button. }}
+                    {{$submitbuttons}}{{/submitbuttons}}
+                {{/ core/chooser }}
+            </div>
+        {{/chooser}}
+    </div>
+</div>

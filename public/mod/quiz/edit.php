@@ -102,6 +102,7 @@ if (($addquestion = optional_param('addquestion', 0, PARAM_INT)) && confirm_sess
     quiz_require_question_use($addquestion);
     $addonpage = optional_param('addonpage', 0, PARAM_INT);
     quiz_add_quiz_question($addquestion, $quiz, $addonpage);
+    $quizobj->remember_new_question_category(get_question_bank_entry($addquestion)->questioncategoryid);
     quiz_delete_previews($quiz);
     $gradecalculator->recompute_quiz_sumgrades();
     $thispageurl->param('lastchanged', $addquestion);

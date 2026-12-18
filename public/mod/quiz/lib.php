@@ -2590,6 +2590,38 @@ function mod_quiz_output_fragment_switch_question_bank($args): string {
 }
 
 /**
+ * Build the body of the modal for adding a new question to a quiz.
+ *
+ * It holds the picker for the bank and category the question is saved in, which starts on the category from
+ * {@see quiz_settings::get_new_question_category()}, and the question type chooser.
+ *
+ * @param array $args The fragment arguments. Only 'context', the quiz context, is used.
+ * @return string The rendered modal body.
+ */
+function mod_quiz_output_fragment_add_new_question(array $args): string {
+    global $OUTPUT;
+
+    $context = $args['context'];
+    require_capability('mod/quiz:manage', $context);
+
+    $quizobj = quiz_settings::create_for_cmid($context->instanceid);
+    $category = $quizobj->get_new_question_category();
+    [, $bankcm] = get_module_from_cmid(context::instance_by_id($category->contextid)->instanceid);
+    $picker = new \core_question\output\bank_category_picker(
+        $context,
+        cm_info::create($bankcm),
+        $category->id,
+        [['value' => $quizobj->get_cmid(), 'label' => get_string('quizquestionbank', 'question')]],
+    );
+    $chooser = \mod_quiz\output\question_chooser::get($quizobj->get_course(), [], null);
+
+    return $OUTPUT->render_from_template('mod_quiz/add_new_question', [
+        'picker' => $picker->export_for_template($OUTPUT),
+        'chooser' => $chooser->export_for_template($OUTPUT),
+    ]);
+}
+
+/**
  * Generates the add random question in a fragment output. This allows the
  * form to be rendered in javascript, for example inside a modal.
  *

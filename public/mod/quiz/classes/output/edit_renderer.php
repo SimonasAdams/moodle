@@ -138,8 +138,7 @@ class edit_renderer extends \plugin_renderer_base {
                 $quizobj->get_courseid(),
             ]);
 
-            // Include the question chooser.
-            $output .= $this->question_chooser();
+            $this->page->requires->js_call_amd('mod_quiz/add_new_question_modal', 'init', [$thiscontext->id]);
         }
 
         return $output;

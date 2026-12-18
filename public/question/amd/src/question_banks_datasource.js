@@ -16,6 +16,9 @@
 /**
  * Autocomplete data source for shared question banks.
  *
+ * The select needs data-contextid, and can have data-requiredcapabilities and data-pinnedbanks. data-pinnedbanks is
+ * a JSON list of {value, label} for banks that are always offered when they match the search, such as a quiz's own bank.
+ *
  * @module     core_question/question_banks_datasource
  * @copyright 2025 onwards Catalyst IT EU {@link https://catalyst-eu.net}
  * @author    Mark Johnson <mark.johnson@catalyst-eu.net>
@@ -39,6 +42,12 @@ export default {
             throw new Error('The attribute data-contextid is required on ' + selector);
         }
 
+        // Banks in data-pinnedbanks, such as the current quiz's own bank, are always offered when they match the search.
+        const search = query.trim().toLowerCase();
+        const pinnedBanks = JSON.parse(element.dataset.pinnedbanks || '[]')
+            .filter((bank) => bank.label.toLowerCase().includes(search));
+        const pinnedValues = pinnedBanks.map((bank) => String(bank.value));
+
         fetchMany([{
             methodname: 'core_question_search_shared_banks',
             args: {
@@ -47,7 +56,13 @@ export default {
                 requiredcapabilities: requiredcapabilities,
             },
         }])[0]
-        .then(callback)
+        .then((results) => callback({
+            ...results,
+            sharedbanks: [
+                ...pinnedBanks,
+                ...results.sharedbanks.filter((bank) => !pinnedValues.includes(String(bank.value))),
+            ],
+        }))
         .catch(Notification.exception);
     },
 

@@ -285,6 +285,68 @@ class quiz_settings {
     }
 
     /**
+     * Get the question category that a new question added from the quiz edit page should start in.
+     *
+     * This is the category the user last added a new question to from a quiz in this course, during this session,
+     * if they can still use it. Otherwise, it is the default category of this quiz's own question bank.
+     *
+     * @return stdClass the question_categories record.
+     */
+    public function get_new_question_category(): stdClass {
+        global $DB, $SESSION;
+
+        $categoryid = $SESSION->mod_quiz_newquestioncategory[$this->course->id] ?? 0;
+        if ($categoryid) {
+            $category = $DB->get_record('question_categories', ['id' => $categoryid]);
+            if ($category && $this->can_add_new_questions_to_category($category)) {
+                return $category;
+            }
+        }
+        return question_get_default_category($this->context->id, true);
+    }
+
+    /**
+     * Remember, for the rest of the session, the category a new question was added to from a quiz in this course.
+     *
+     * @param int $categoryid the question category id.
+     */
+    public function remember_new_question_category(int $categoryid): void {
+        global $SESSION;
+
+        if (!isset($SESSION->mod_quiz_newquestioncategory)) {
+            $SESSION->mod_quiz_newquestioncategory = [];
+        }
+        $SESSION->mod_quiz_newquestioncategory[$this->course->id] = $categoryid;
+    }
+
+    /**
+     * Can the current user add new questions for this quiz to the given category?
+     *
+     * The category must not be a top category, and must be in this quiz's own bank or in a shared bank in any course.
+     * The user must be able to add questions there and use them.
+     *
+     * @param stdClass $category the question_categories record.
+     * @return bool
+     */
+    protected function can_add_new_questions_to_category(stdClass $category): bool {
+        if (empty($category->parent)) {
+            return false;
+        }
+        $categorycontext = context::instance_by_id($category->contextid, IGNORE_MISSING);
+        if (!$categorycontext || $categorycontext->contextlevel != CONTEXT_MODULE) {
+            return false;
+        }
+        if ($categorycontext->id != $this->context->id) {
+            $bankcm = get_coursemodule_from_id('', $categorycontext->instanceid);
+            if (!$bankcm || !plugin_supports('mod', $bankcm->modname, FEATURE_PUBLISHES_QUESTIONS, false)) {
+                return false;
+            }
+        }
+        return has_capability('moodle/question:add', $categorycontext) &&
+            has_any_capability(['moodle/question:useall', 'moodle/question:usemine'], $categorycontext);
+    }
+
+    /**
      * Is the current user is someone who previews the quiz, rather than attempting it?
      *
      * @return bool true user is a preview user. False, if they can do real attempts.

@@ -1099,6 +1099,16 @@ table.quizreviewsummary td.cell {
     float: left;
 }
 
+/* The core/chooser body is hidden until the YUI dialogue moves it, so show it in the modal for adding a new question. */
+.mod_quiz-add-new-question .chooserdialoguebody {
+    display: block;
+}
+
+/* The question type list in the modal for adding a new question. The description pane takes its height from it. */
+.mod_quiz-add-new-question .choosercontainer #chooseform .alloptions {
+    height: 50vh;
+}
+
 /* Base theme needs extra support. */
 #page-mod-quiz-edit ul.slots li.section ul.section {
     list-style: none;

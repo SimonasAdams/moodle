@@ -12,6 +12,7 @@
         "@moodlehq/design-system": "^5.3.0",
         "@popperjs/core": "^2.11.8",
         "bootstrap": "^5.3.8",
+        "grunt-cli": "^1.5.0",
         "react": "^19.1",
         "react-dom": "^19.1",
         "react-hook-form": "^7.92.0",
@@ -5568,7 +5569,6 @@
     },
     "node_modules/abbrev": {
       "version": "1.1.1",
-      "dev": true,
       "license": "ISC"
     },
     "node_modules/acorn": {
@@ -5812,7 +5812,6 @@
     },
     "node_modules/array-each": {
       "version": "1.0.1",
-      "dev": true,
       "license": "MIT",
       "engines": {
         "node": ">=0.10.0"
@@ -5820,7 +5819,6 @@
     },
     "node_modules/array-slice": {
       "version": "1.1.0",
-      "dev": true,
       "license": "MIT",
       "engines": {
         "node": ">=0.10.0"
@@ -6559,7 +6557,6 @@
       "version": "3.0.3",
       "resolved": "https://registry.npmjs.org/braces/-/braces-3.0.3.tgz",
       "integrity": "sha512-yQbXgO/OSZVD2IsiLlro+7Hf6Q18EJrKSEsdoMzKePKXct3gvD8oLcOQdIzGupr5Fj+EDe8gO/lxc1BzfMpxvA==",
-      "dev": true,
       "license": "MIT",
       "dependencies": {
         "fill-range": "^7.1.1"
@@ -8184,7 +8181,6 @@
     },
     "node_modules/detect-file": {
       "version": "1.0.0",
-      "dev": true,
       "license": "MIT",
       "engines": {
         "node": ">=0.10.0"
@@ -9921,7 +9917,6 @@
     },
     "node_modules/expand-tilde": {
       "version": "2.0.2",
-      "dev": true,
       "license": "MIT",
       "dependencies": {
         "homedir-polyfill": "^1.0.1"
@@ -10087,7 +10082,6 @@
     },
     "node_modules/extend": {
       "version": "3.0.2",
-      "dev": true,
       "license": "MIT"
     },
     "node_modules/extend-shallow": {
@@ -10334,7 +10328,6 @@
       "version": "7.1.1",
       "resolved": "https://registry.npmjs.org/fill-range/-/fill-range-7.1.1.tgz",
       "integrity": "sha512-YsGpe3WHLK8ZYi4tWDg2Jy3ebRz2rXowDxnld4bkQB00cc/1Zw9AWnC0i9ztDJitivtQvaI9KaLyKrc+hBW0yg==",
-      "dev": true,
       "license": "MIT",
       "dependencies": {
         "to-regex-range": "^5.0.1"
@@ -10503,7 +10496,6 @@
     },
     "node_modules/fined": {
       "version": "1.2.0",
-      "dev": true,
       "license": "MIT",
       "dependencies": {
         "expand-tilde": "^2.0.2",
@@ -10518,7 +10510,6 @@
     },
     "node_modules/flagged-respawn": {
       "version": "1.0.1",
-      "dev": true,
       "license": "MIT",
       "engines": {
         "node": ">= 0.10"
@@ -10578,7 +10569,6 @@
     },
     "node_modules/for-in": {
       "version": "1.0.2",
-      "dev": true,
       "license": "MIT",
       "engines": {
         "node": ">=0.10.0"
@@ -10586,7 +10576,6 @@
     },
     "node_modules/for-own": {
       "version": "1.0.0",
-      "dev": true,
       "license": "MIT",
       "dependencies": {
         "for-in": "^1.0.1"
@@ -10741,7 +10730,6 @@
     },
     "node_modules/function-bind": {
       "version": "1.1.2",
-      "dev": true,
       "license": "MIT",
       "funding": {
         "url": "https://github.com/sponsors/ljharb"
@@ -11571,6 +11559,49 @@
         "node": ">=16"
       }
     },
+    "node_modules/grunt-cli": {
+      "version": "1.5.0",
+      "resolved": "https://registry.npmjs.org/grunt-cli/-/grunt-cli-1.5.0.tgz",
+      "integrity": "sha512-rILKAFoU0dzlf22SUfDtq2R1fosChXXlJM5j7wI6uoW8gwmXDXzbUvirlKZSYCdXl3LXFbR+8xyS+WFo+b6vlA==",
+      "license": "MIT",
+      "dependencies": {
+        "grunt-known-options": "~2.0.0",
+        "interpret": "~1.1.0",
+        "liftup": "~3.0.1",
+        "nopt": "~5.0.0",
+        "v8flags": "^4.0.1"
+      },
+      "bin": {
+        "grunt": "bin/grunt"
+      },
+      "engines": {
+        "node": ">=10"
+      }
+    },
+    "node_modules/grunt-cli/node_modules/nopt": {
+      "version": "5.0.0",
+      "resolved": "https://registry.npmjs.org/nopt/-/nopt-5.0.0.tgz",
+      "integrity": "sha512-Tbj67rffqceeLpcRXrT7vKAN8CwfPeIBgM7E6iBkmKLV7bEMwpGgYLGv0jACUsECaa/vuxP0IjEont6umdMgtQ==",
+      "license": "ISC",
+      "dependencies": {
+        "abbrev": "1"
+      },
+      "bin": {
+        "nopt": "bin/nopt.js"
+      },
+      "engines": {
+        "node": ">=6"
+      }
+    },
+    "node_modules/grunt-cli/node_modules/v8flags": {
+      "version": "4.0.1",
+      "resolved": "https://registry.npmjs.org/v8flags/-/v8flags-4.0.1.tgz",
+      "integrity": "sha512-fcRLaS4H/hrZk9hYwbdRM35D0U8IYMfEClhXxCivOojl+yTRAZH3Zy2sSy6qVCiGbV9YAtPssP6jaChqC9vPCg==",
+      "license": "MIT",
+      "engines": {
+        "node": ">= 10.13.0"
+      }
+    },
     "node_modules/grunt-contrib-watch": {
       "version": "1.1.0",
       "dev": true,
@@ -11658,7 +11689,6 @@
     },
     "node_modules/grunt-known-options": {
       "version": "2.0.0",
-      "dev": true,
       "license": "MIT",
       "engines": {
         "node": ">=0.10.0"
@@ -12049,7 +12079,6 @@
       "version": "2.0.4",
       "resolved": "https://registry.npmjs.org/hasown/-/hasown-2.0.4.tgz",
       "integrity": "sha512-T2UbfbBEF32wiepXIsMlTW9+dDYC6wMh/t/vYA4tuOMKqWz/n3vr1NFSxQiyP+zk2mXsoMA/i/7qV6LKut1t1A==",
-      "dev": true,
       "license": "MIT",
       "dependencies": {
         "function-bind": "^1.1.2"
@@ -12099,7 +12128,6 @@
     },
     "node_modules/homedir-polyfill": {
       "version": "1.0.3",
-      "dev": true,
       "license": "MIT",
       "dependencies": {
         "parse-passwd": "^1.0.0"
@@ -12461,7 +12489,6 @@
     },
     "node_modules/ini": {
       "version": "1.3.8",
-      "dev": true,
       "license": "ISC"
     },
     "node_modules/inquirer": {
@@ -12776,7 +12803,6 @@
     },
     "node_modules/interpret": {
       "version": "1.1.0",
-      "dev": true,
       "license": "MIT"
     },
     "node_modules/into-stream": {
@@ -12803,7 +12829,6 @@
     },
     "node_modules/is-absolute": {
       "version": "1.0.0",
-      "dev": true,
       "license": "MIT",
       "dependencies": {
         "is-relative": "^1.0.0",
@@ -12956,7 +12981,6 @@
       "version": "2.16.2",
       "resolved": "https://registry.npmjs.org/is-core-module/-/is-core-module-2.16.2.tgz",
       "integrity": "sha512-evOr8xfXKxE6qSR0hSXL2r3sd7ALj8+7jQEUvPYcm5sgZFdJ+AYzT6yNmJenvIYQBgIGwfwz08sL8zoL7yq2BA==",
-      "dev": true,
       "license": "MIT",
       "dependencies": {
         "hasown": "^2.0.3"
@@ -13045,7 +13069,6 @@
     },
     "node_modules/is-extglob": {
       "version": "2.1.1",
-      "dev": true,
       "license": "MIT",
       "engines": {
         "node": ">=0.10.0"
@@ -13323,7 +13346,6 @@
     },
     "node_modules/is-glob": {
       "version": "4.0.3",
-      "dev": true,
       "license": "MIT",
       "dependencies": {
         "is-extglob": "^2.1.1"
@@ -13424,7 +13446,6 @@
       "version": "7.0.0",
       "resolved": "https://registry.npmjs.org/is-number/-/is-number-7.0.0.tgz",
       "integrity": "sha512-41Cifkg6e8TylSpdtTpeLVMqvSBEVzTttHvERD741+pnZ8ANv0004MRL43QKPDlK9cGvNp6NZWZUBlbGXYxxng==",
-      "dev": true,
       "license": "MIT",
       "engines": {
         "node": ">=0.12.0"
@@ -13473,7 +13494,6 @@
     },
     "node_modules/is-plain-object": {
       "version": "2.0.4",
-      "dev": true,
       "license": "MIT",
       "dependencies": {
         "isobject": "^3.0.1"
@@ -13510,7 +13530,6 @@
     },
     "node_modules/is-relative": {
       "version": "1.0.0",
-      "dev": true,
       "license": "MIT",
       "dependencies": {
         "is-unc-path": "^1.0.0"
@@ -13617,7 +13636,6 @@
     },
     "node_modules/is-unc-path": {
       "version": "1.0.0",
-      "dev": true,
       "license": "MIT",
       "dependencies": {
         "unc-path-regex": "^0.1.2"
@@ -13685,7 +13703,6 @@
     },
     "node_modules/is-windows": {
       "version": "1.0.2",
-      "dev": true,
       "license": "MIT",
       "engines": {
         "node": ">=0.10.0"
@@ -13714,12 +13731,10 @@
     },
     "node_modules/isexe": {
       "version": "2.0.0",
-      "dev": true,
       "license": "ISC"
     },
     "node_modules/isobject": {
       "version": "3.0.1",
-      "dev": true,
       "license": "MIT",
       "engines": {
         "node": ">=0.10.0"
@@ -16364,7 +16379,6 @@
     },
     "node_modules/kind-of": {
       "version": "6.0.3",
-      "dev": true,
       "license": "MIT",
       "engines": {
         "node": ">=0.10.0"
@@ -16625,7 +16639,6 @@
     },
     "node_modules/liftup": {
       "version": "3.0.1",
-      "dev": true,
       "license": "MIT",
       "dependencies": {
         "extend": "^3.0.2",
@@ -16643,7 +16656,6 @@
     },
     "node_modules/liftup/node_modules/findup-sync": {
       "version": "4.0.0",
-      "dev": true,
       "license": "MIT",
       "dependencies": {
         "detect-file": "^1.0.0",
@@ -16982,7 +16994,6 @@
     },
     "node_modules/make-iterator": {
       "version": "1.0.1",
-      "dev": true,
       "license": "MIT",
       "dependencies": {
         "kind-of": "^6.0.2"
@@ -17003,7 +17014,6 @@
     },
     "node_modules/map-cache": {
       "version": "0.2.2",
-      "dev": true,
       "license": "MIT",
       "engines": {
         "node": ">=0.10.0"
@@ -18109,7 +18119,6 @@
       "version": "4.0.8",
       "resolved": "https://registry.npmjs.org/micromatch/-/micromatch-4.0.8.tgz",
       "integrity": "sha512-PXwfBhYu0hBCPw8Dn0E+WDYb7af3dSLVWKi3HGv84IdF4TyFoC0ysxFd0Goxw7nSv4T/PzEJQxsYsEiFCKo2BA==",
-      "dev": true,
       "license": "MIT",
       "dependencies": {
         "braces": "^3.0.3",
@@ -18591,7 +18600,6 @@
     },
     "node_modules/object.defaults": {
       "version": "1.1.0",
-      "dev": true,
       "license": "MIT",
       "dependencies": {
         "array-each": "^1.0.1",
@@ -18605,7 +18613,6 @@
     },
     "node_modules/object.map": {
       "version": "1.0.1",
-      "dev": true,
       "license": "MIT",
       "dependencies": {
         "for-own": "^1.0.0",
@@ -18617,7 +18624,6 @@
     },
     "node_modules/object.pick": {
       "version": "1.3.0",
-      "dev": true,
       "license": "MIT",
       "dependencies": {
         "isobject": "^3.0.1"
@@ -19185,7 +19191,6 @@
     },
     "node_modules/parse-filepath": {
       "version": "1.0.2",
-      "dev": true,
       "license": "MIT",
       "dependencies": {
         "is-absolute": "^1.0.0",
@@ -19238,7 +19243,6 @@
     },
     "node_modules/parse-passwd": {
       "version": "1.0.0",
-      "dev": true,
       "license": "MIT",
       "engines": {
         "node": ">=0.10.0"
@@ -19308,12 +19312,10 @@
     },
     "node_modules/path-parse": {
       "version": "1.0.7",
-      "dev": true,
       "license": "MIT"
     },
     "node_modules/path-root": {
       "version": "0.1.1",
-      "dev": true,
       "license": "MIT",
       "dependencies": {
         "path-root-regex": "^0.1.0"
@@ -19324,7 +19326,6 @@
     },
     "node_modules/path-root-regex": {
       "version": "0.1.2",
-      "dev": true,
       "license": "MIT",
       "engines": {
         "node": ">=0.10.0"
@@ -19376,7 +19377,6 @@
     },
     "node_modules/picomatch": {
       "version": "2.3.1",
-      "dev": true,
       "license": "MIT",
       "engines": {
         "node": ">=8.6"
@@ -20103,7 +20103,6 @@
     },
     "node_modules/rechoir": {
       "version": "0.7.1",
-      "dev": true,
       "license": "MIT",
       "dependencies": {
         "resolve": "^1.9.0"
@@ -20391,7 +20390,6 @@
     },
     "node_modules/resolve": {
       "version": "1.22.0",
-      "dev": true,
       "license": "MIT",
       "dependencies": {
         "is-core-module": "^2.8.1",
@@ -20430,7 +20428,6 @@
     },
     "node_modules/resolve-dir": {
       "version": "1.0.1",
-      "dev": true,
       "license": "MIT",
       "dependencies": {
         "expand-tilde": "^2.0.0",
@@ -20442,7 +20439,6 @@
     },
     "node_modules/resolve-dir/node_modules/global-modules": {
       "version": "1.0.0",
-      "dev": true,
       "license": "MIT",
       "dependencies": {
         "global-prefix": "^1.0.1",
@@ -20455,7 +20451,6 @@
     },
     "node_modules/resolve-dir/node_modules/global-prefix": {
       "version": "1.0.2",
-      "dev": true,
       "license": "MIT",
       "dependencies": {
         "expand-tilde": "^2.0.2",
@@ -21906,7 +21901,6 @@
     },
     "node_modules/supports-preserve-symlinks-flag": {
       "version": "1.0.0",
-      "dev": true,
       "license": "MIT",
       "engines": {
         "node": ">= 0.4"
@@ -22306,7 +22300,6 @@
       "version": "5.0.1",
       "resolved": "https://registry.npmjs.org/to-regex-range/-/to-regex-range-5.0.1.tgz",
       "integrity": "sha512-65P7iz6X5yEr1cwcgvQxbbIw7Uk3gOy5dIdtZ4rDveLqhrdJP+Li/Hx6tyK0NEb+2GCyneCMJiGqrADCSNk8sQ==",
-      "dev": true,
       "license": "MIT",
       "dependencies": {
         "is-number": "^7.0.0"
@@ -22716,7 +22709,6 @@
     },
     "node_modules/unc-path-regex": {
       "version": "0.1.2",
-      "dev": true,
       "license": "MIT",
       "engines": {
         "node": ">=0.10.0"
@@ -23190,7 +23182,6 @@
     },
     "node_modules/which": {
       "version": "1.3.1",
-      "dev": true,
       "license": "ISC",
       "dependencies": {
         "isexe": "^2.0.0"

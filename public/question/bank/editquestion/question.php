@@ -158,6 +158,12 @@ $categorycontext = context::instance_by_id($category->contextid);
 $question->contextid = $category->contextid;
 $addpermission = has_capability('moodle/question:add', $categorycontext);
 
+// When adding a question to a category in a different bank from the cmid, for example from a quiz to a shared bank,
+// the form must offer the categories of the bank the question is being added to.
+if (!$id && $categorycontext->id != $thiscontext->id) {
+    $contexts = new core_question\local\bank\question_edit_contexts($categorycontext);
+}
+
 if ($id) {
     $question->formoptions->canedit = question_has_capability_on($question, 'edit');
     $question->formoptions->canmove = $addpermission && question_has_capability_on($question, 'move');
